@@ -1,0 +1,82 @@
+<div class="modal fade" #updateClient id="updateClient" tabindex="-1" role="dialog" aria-labelledby="updateClientLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addCompanyLabel">Editar Cliente</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="form">
+                    <div *ngIf="rolesUsuario && rolesUsuario.includes('Administrador')" class="form-group">
+                        <label for="multi-select2" class="col-form-label">Roles:</label>
+                        <div class="form-group">
+                            <select class="form-control select2-multi" id="multiSelect">
+                                <option value="Cliente" >Cliente</option>
+                                <option value="Administrador">Administrador</option>
+                                <option value="Empleado">Empleado</option>
+                            </select>
+                          </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="client-type-document" class="col-form-label">Tipo de Documento:</label>
+                        <input type="text" class="form-control" id="client-type-document" formControlName="tipoDocIdentidad">
+                    </div>
+                    <div class="form-group">
+                        <label for="client-document" class="col-form-label">Documento:</label>
+                        <input type="text" class="form-control" id="client-document" formControlName="docIdentidad">
+                    </div>
+                    <div class="form-group">
+                        <label for="client-nombres" class="col-form-label">Nombres:</label>
+                        <input type="text" class="form-control" id="client-nombres" formControlName="nombres">
+                        <div *ngIf="nombres?.invalid && nombres?.touched" class="invalid">
+                            <div *ngIf="nombres?.errors?.['required']">
+                                Los nombres son requeridos.
+                            </div>
+                            <div *ngIf="nombres?.errors?.['maxlength']" class="invalid" role="alert">
+                                Los nombres deben tener como máximo 60 caracteres.
+                            </div>
+                            <div *ngIf="nombres?.errors?.['pattern']" class="invalid" role="alert">
+                                Los nombres solo puede contener letras.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="client-apellidos" class="col-form-label">Apellidos:</label>
+                        <input type="text" class="form-control" id="client-apellidos" formControlName="apellidos">
+                        <div *ngIf="apellidos?.invalid && apellidos?.touched" class="invalid">
+                            <div *ngIf="apellidos?.errors?.['required']">
+                                Los apellidos son requeridos.
+                            </div>
+                            <div *ngIf="apellidos?.errors?.['maxlength']" class="invalid" role="alert">
+                                Los apellidos deben tener como máximo 60 caracteres.
+                            </div>
+                            <div *ngIf="apellidos?.errors?.['pattern']" class="invalid" role="alert">
+                                Los apellidos solo pueden contener letras.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="client-correo" class="col-form-label">Correo:</label>
+                        <input type="text" class="form-control" id="client-correo" formControlName="correo">
+                        <div *ngIf="correo?.invalid && correo?.touched" class="invalid">
+                            <div *ngIf="correo?.errors?.['required']">
+                                El correo es requerido.
+                            </div>
+                            <div *ngIf="correo?.errors?.['email']" class="invalid" role="alert">
+                                El correo debe ser válido.
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn mb-2 btn-secondary" data-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn mb-2 btn-primary" (click)="onSubmit()">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>

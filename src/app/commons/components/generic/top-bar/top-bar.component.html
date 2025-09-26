@@ -1,0 +1,16 @@
+<nav class="topnav navbar navbar-light">
+    <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar"
+        (click)="handleToggleSideBar()">
+        <i class="fe fe-menu navbar-toggler-icon"></i>
+    </button>
+    <ul class="nav">
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                {{userData?.user?.nombreUsuario}}
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
+                <a class="dropdown-item" [routerLink]="['/admin/perfil']">Perfil</a>
+            </div>
+        </li>
+    </ul>
+</nav>

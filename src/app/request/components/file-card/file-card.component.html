@@ -1,0 +1,18 @@
+<div class="card shadow text-center mb-4 shadow-lg" (click)="downloadFile(evidence.idEvidencia)">
+    <div class="card-body file">
+        <div class="file-action">
+            <a class="more-vertical p-0 text-muted mx-auto">
+                <i class=" fe fe-download fe-20 m-2"></i>
+            </a>
+        </div>
+        <div class="circle circle-lg bg-light my-4">
+            <span class="fe fe-file fe-24 text-secondary"></span>
+        </div>
+        <div class="file-info">
+            <span class="badge badge-pill badge-light text-muted">{{evidence.extFile}}</span>
+        </div>
+    </div>
+    <div class="card-footer bg-transparent border-0 fname">
+        <strong>{{evidence.nombreFile}}</strong>
+    </div>
+</div>

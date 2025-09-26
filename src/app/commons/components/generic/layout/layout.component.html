@@ -1,0 +1,15 @@
+<div [class.collapsed]="isCollapsed" class="vertical light">
+    <div class="wrapper">
+        <app-top-bar (toggleSideBar)="onClickToggler($event)"></app-top-bar>
+        <app-side-menu [isCollapsed]="isCollapsed"></app-side-menu>
+        <main role="main" class="main-content">
+            <div class="container-fluid">
+                <div class="row justify-content-center">
+                    <div class="col-12">
+                        <router-outlet></router-outlet>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>

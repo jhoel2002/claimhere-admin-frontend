@@ -1,0 +1,39 @@
+<div class="modal fade" #updateSector id="updateSector" tabindex="-1" role="dialog"
+    aria-labelledby="updateSectorLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="updateSectorLabel">Editar Sector</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="form">
+                    <div class="form-group">
+                        <label for="sector-nombre-de-sector" class="col-form-label">Nombre de sector:</label>
+                        <input type="text" class="form-control" id="sector-nombre-de-sector" formControlName="nombreSector">
+                        <div *ngIf="form.get('nombreSector')?.invalid && form.get('nombreSector')?.touched" class="invalid">
+                            <div *ngIf="form.get('nombreSector')?.errors?.['required']">
+                                El nombre de sector es obligatorio.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sector-descripcion" class="col-form-label">Descripción:</label>
+                        <input type="text" class="form-control" id="sector-descripcion" formControlName="descripcion">
+                        <div *ngIf="form.get('descripcion')?.invalid && form.get('descripcion')?.touched" class="invalid">
+                            <div *ngIf="form.get('descripcion')?.errors?.['required']">
+                                La descripción es obligatoria.
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn mb-2 btn-secondary" data-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn mb-2 btn-primary" (click)="onSubmit()">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>

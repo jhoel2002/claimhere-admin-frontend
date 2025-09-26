@@ -1,0 +1,82 @@
+<div class="row my-4">
+    <div class="col-md-12">
+        <div class="card shadow">
+            <div class="card-body">
+                <table class="table datatables" id="dataTable-1">
+                    <thead>
+                        <tr>
+                            <ng-container *ngFor="let column of columns">
+                                <th >{{column.label}}</th>
+                            </ng-container>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let row of data" [style.pointer-events]="row.login ? 'none' : 'auto'" [ngClass]="{ 'fila-activa': row.login }">
+                            <ng-container *ngFor="let column of columns; let i = index">
+                                <td *ngIf="i === 1 && column.label === 'Imagen'">  
+                                    <div class="avatar avatar-md">
+                                        <img src="{{row[column.dataKey]}} " class="avatar-img rounded-circle"/>
+                                    </div>
+                                </td>
+                                <td style="display: flex; justify-content: center" *ngIf="i === 0 && column.label === 'Activa'">  
+                                    <div class="custom-control custom-checkbox mt-2" >
+                                        <input type="checkbox" class="custom-control-input" id="chall" [checked]="row[column.dataKey]">
+                                        <label class="custom-control-label" for="d1"></label>
+                                    </div>
+                                </td>
+                                <td *ngIf="i === 5 && column.label === 'Puntuacion'">  
+                                    <p style="text-align: center;">
+                                        {{row[column.dataKey]}}
+                                        <i class="bi bi-star-fill"></i>
+                                    </p>
+                                </td>
+                                <td *ngIf="i === 6 && column.label === 'Reclamos'">  
+                                    <p style="text-align: center;">
+                                        {{row[column.dataKey]}}
+                                    </p>
+                                </td>
+                                <td *ngIf="row[column.dataKey] === null">
+                                    <p>-</p>
+                                </td>
+                                <td *ngIf="
+                                    (row[column.dataKey] !== null) && 
+                                    !(i === 5 && column.label === 'Puntuacion') &&
+                                    !(i === 6 && column.label === 'Reclamos') &&
+                                    !(i === 0 && column.label === 'Activa') &&
+                                    !(i === 1 && column.label === 'Imagen')">
+                                    <p>{{row[column.dataKey]}}</p>
+                                </td>
+                            </ng-container>
+                            <td>
+                                <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <span class="text-muted sr-only">Acciones</span>
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <ng-container *ngIf="isRequest">
+                                        <a class="dropdown-item" href="#" data-toggle="modal" data-target="#viewRequest"
+                                            data-whatever="@mdo" (click)="viewRequest(row.idReclamo)">Visualizar</a>
+                                    </ng-container>
+                                    <ng-container *ngIf="!isRequest">
+                                        <a (click)="editItem(row)" class="dropdown-item" href="#" data-toggle="modal"
+                                           [attr.data-target]="modalType === 'company' ? '#updateCompany' : 
+                                                               (modalType === 'client' ? '#updateClient' : 
+                                                               (modalType === 'sector' ? '#updateSector' : '#updateUsuario'))">
+                                            Editar
+                                        </a>
+                                    </ng-container>
+                                    <ng-container *ngIf="estadoAceptado || isEmpleados">
+                                        <a style="cursor:  pointer;" (click)="deleteItem(row)" class="dropdown-item">
+                                         Eliminar
+                                        </a>
+                                    </ng-container>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

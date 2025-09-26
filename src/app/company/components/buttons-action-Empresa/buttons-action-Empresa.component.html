@@ -1,0 +1,12 @@
+<div *ngIf="estadoPendiente" class="modal-footer">
+    <button type="button" class="btn mb-2 btn-secondary" (click)="udpateStatus('Rechazar')">Rechazar Empresa</button>
+    <button type="button" class="btn mb-2 btn-primary" (click)="udpateStatus('Publicar')">Aceptar Empresa</button>
+</div>
+<div *ngIf="estadoAceptado" class="modal-footer">
+    <button type="button" class="btn mb-2 btn-secondary" data-dismiss="modal">Cerrar</button>
+    <button type="button" class="btn mb-2 btn-primary" (click)="udpateStatus('Guardar')">Guardar</button>
+</div>
+<div *ngIf="estadoRechazado" class="modal-footer">
+    <button type="button" class="btn mb-2 btn-secondary" data-dismiss="modal">Cerrar</button>
+    <button type="button" class="btn mb-2 btn-primary" (click)="udpateStatus('Publicar')">Aceptar Empresa</button>
+</div>

@@ -1,0 +1,3 @@
+<h2 class="mb-2 page-title">Reclamos Aceptados</h2>
+<app-data-table [columns]="columns" [data]="data" [isRequest]="true"></app-data-table>
+<app-modal-view [isAccepted]="true" (dataUpdated)="reloadData()"></app-modal-view>

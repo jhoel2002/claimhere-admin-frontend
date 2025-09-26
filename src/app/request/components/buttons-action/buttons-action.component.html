@@ -1,0 +1,4 @@
+<ng-container *ngIf="isPending && empresaEstado === 'Aceptado'">
+    <button (click)="udpateStatus('Rechazar')" type="button" class="btn mb-2 mr-2 btn-secondary">Rechazar</button>
+    <button (click)="udpateStatus('Publicar')" type="button" class="btn mb-2 btn-primary">Publicar</button>
+</ng-container>
